@@ -51,3 +51,21 @@ By default the scripts target production (`www.codechef.com`). To point them at 
 - Opens the exam browser and takes you straight into your contest — no extra clicking needed.
 - Closes the command window it ran from automatically.
 - Keeps a log file in the background in case anything needs to be looked into later.
+
+## Exam OS
+
+`examos.ps1` and `examos.sh` do the same for Exam OS. They reuse an Exam OS Setup that is already on the PC if its SHA-256 matches the current release, otherwise download it with progress (an interrupted download continues on the next run), verify it and open the exam in it. The exam page fills in the login token, uid and date, which are required.
+
+- Windows, Press Win + R (at most 259 characters):
+
+```
+powershell -NoProfile -ep Bypass -c "& ([scriptblock]::Create((irm 'https://seb.cchef.co/examos.ps1'))) <code> <token> <uid> <yyyymmdd>"
+```
+
+- Linux, in a terminal:
+
+```
+bash -c "$(wget -qO- https://seb.cchef.co/examos.sh)" examos <code> <token> <uid> <yyyymmdd>
+```
+
+Add `staging` at the end to target `staging.codechef.com`. Each release must upload `ExamOS-Setup.exe`, `ExamOS-Setup-linux` and their `.sha256` files to `cdn.codechef.com/ExamOS/` together; until they match, the scripts refuse the download.
